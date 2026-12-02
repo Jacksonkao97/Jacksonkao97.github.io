@@ -50,6 +50,7 @@ jobs:
         env:
           VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
           VITE_GA_ID: ${{ secrets.VITE_GA_ID }}
+          VITE_CONTACT_RELAY_URL: ${{ vars.VITE_CONTACT_RELAY_URL }}
 
       # Renders each page to static HTML and writes sitemap.xml (also Chrome)
       - name: Prerender pages
