@@ -112,13 +112,29 @@ function handleSubmission(submission) {
 
 // ---- Discord ---------------------------------------------------------------
 
+// Returns a short description of what happened, for testRelay's log.
 function postToDiscord({ name, email, reason, message }) {
-  const url = PropertiesService.getScriptProperties().getProperty(
-    "DISCORD_WEBHOOK_URL"
-  );
+  // Trim: a pasted URL often brings a space or line break with it.
+  const url = (
+    PropertiesService.getScriptProperties().getProperty(
+      "DISCORD_WEBHOOK_URL"
+    ) || ""
+  ).trim();
   if (!url) {
-    console.warn("DISCORD_WEBHOOK_URL is not set in Script Properties.");
-    return;
+    const problem =
+      "DISCORD_WEBHOOK_URL is not set. Add it under Project Settings > Script Properties, spelled exactly like that.";
+    console.warn(problem);
+    return problem;
+  }
+  if (
+    !/^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\//.test(
+      url
+    )
+  ) {
+    const problem =
+      "DISCORD_WEBHOOK_URL doesn't look like a Discord webhook URL. It should start with https://discord.com/api/webhooks/";
+    console.warn(problem);
+    return problem;
   }
 
   const response = UrlFetchApp.fetch(url, {
@@ -145,8 +161,11 @@ function postToDiscord({ name, email, reason, message }) {
 
   const status = response.getResponseCode();
   if (status >= 300) {
-    console.error(`Discord answered ${status}: ${response.getContentText()}`);
+    const problem = `Discord answered ${status}: ${response.getContentText().slice(0, 500)}`;
+    console.error(problem);
+    return problem;
   }
+  return `Posted to Discord (status ${status}).`;
 }
 
 // ---- Auto-reply ------------------------------------------------------------
@@ -210,14 +229,22 @@ function clean(value, maxLength) {
     .slice(0, maxLength);
 }
 
-// Run this once from the editor (select it, then Run) to grant permissions
-// and check that Discord and the auto-reply work. It sends the auto-reply to
-// your own address.
+// Run this from the editor (select it, then Run) to grant permissions and
+// check that Discord and the auto-reply work. It skips the daily limits, sends
+// the auto-reply to your own address, and prints what happened in the
+// Execution log at the bottom of the editor.
 function testRelay() {
-  handleSubmission({
+  const sample = {
     name: "Test",
-    email: Session.getEffectiveUser().getEmail().toLowerCase(),
+    email: Session.getEffectiveUser().getEmail(),
     reason: "Just saying hi",
     message: "This is a test from the Apps Script editor.",
-  });
+  };
+  console.log(`Discord: ${postToDiscord(sample)}`);
+  try {
+    sendAutoReply(sample);
+    console.log(`Auto-reply: sent to ${sample.email}.`);
+  } catch (err) {
+    console.error(`Auto-reply failed: ${err}`);
+  }
 }

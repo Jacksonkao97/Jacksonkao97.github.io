@@ -54,9 +54,9 @@ redeploy (step 4).
    contact relay. Copy the **Web app URL** (it ends in `/exec`).
 
 5. **Test.** Back in the editor, pick `testRelay` in the function menu and
-   click Run. You should see a message in Discord and get the auto-reply in
-   your own inbox. Running it again the same day posts to Discord but sends
-   no second auto-reply, because of the once-a-day limit.
+   click Run. The Execution log at the bottom says what happened to each
+   part, and you should see a message in Discord and get the auto-reply in
+   your own inbox. The test skips the daily limits, so you can run it again.
 6. **Connect the site.** Add the Web app URL as a GitHub Actions variable
    named `VITE_CONTACT_RELAY_URL` (repo Settings > Secrets and variables >
    Actions > Variables > New repository variable). It is a variable, not a
@@ -73,8 +73,11 @@ the same. Saving alone does not change what the live web app runs.
 
 The editor's Executions page lists every run with its logs. Common causes:
 
-- Nothing in Discord: `DISCORD_WEBHOOK_URL` is missing or the webhook was
-  deleted. The log says which.
+- Nothing in Discord: run `testRelay` and read its log. It says whether
+  `DISCORD_WEBHOOK_URL` is missing or isn't a webhook URL, or what Discord
+  answered (a 404 means the webhook was deleted).
+- Changes to `Code.gs` don't reach the live web app until you redeploy
+  (see "Updating the script"). `testRelay` always runs the saved code.
 - Discord answers 429: Discord sometimes rate-limits Google's shared
   servers. It usually clears on its own.
 - No auto-reply: that address already got one today, the daily cap was
