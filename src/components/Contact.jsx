@@ -14,6 +14,24 @@ import { Field, FieldGroup, FieldLabel } from "./ui/field";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 
+// After Web3Forms has delivered the message, hand it to the Google Apps Script
+// relay (apps-script/contact-relay/), which posts it to Discord and sends the
+// visitor an auto-reply. Best effort: the visitor's message has already
+// arrived, so nothing waits for this or reports its failure. text/plain and
+// no-cors keep it a simple request, since Apps Script can't answer a CORS
+// preflight.
+function notifyRelay(submission) {
+  const url = import.meta.env.VITE_CONTACT_RELAY_URL;
+  if (!url) return;
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    keepalive: true,
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(submission),
+  }).catch(() => {});
+}
+
 async function sendMessage(prevState, formData) {
   const fields = {
     name: formData.get("name")?.trim(),
@@ -69,6 +87,7 @@ async function sendMessage(prevState, formData) {
     const data = await response.json().catch(() => null);
 
     if (response.ok && data?.success) {
+      notifyRelay({ name, email, reason, message });
       return { success: true, fields };
     }
 

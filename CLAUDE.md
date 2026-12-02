@@ -36,10 +36,11 @@ ESLint (`globalIgnores` in `eslint.config.js`) and Prettier (`.prettierignore`) 
 - The `deploy` job publishes `dist/` to GitHub Pages and runs only on `main`.
 - `dist/` and `public/docs/Resume.pdf` are gitignored and must never be committed.
 
-The build reads two env vars, which come from repo secrets in CI. Locally, put them in a gitignored `.env.local`:
+The build reads these env vars, which come from repo secrets and variables in CI. Locally, put them in a gitignored `.env.local`:
 
 - `VITE_GA_ID`: Google Analytics 4 ID. `src/lib/analytics.js` does nothing unless this is a production build and `VITE_GA_ID` is set. All three helpers (`initGA`, `trackPage`, `trackEvent`) share that `isEnabled` guard, so analytics never fires under `npm run dev` or in a local build without the ID.
 - `VITE_WEB3FORMS_KEY`: access key for the contact form, which POSTs directly to `api.web3forms.com` from `Contact.jsx`.
+- `VITE_CONTACT_RELAY_URL` (optional; a repo Actions **variable**, not a secret, since it ships in the bundle): the web app URL of the Google Apps Script in `apps-script/contact-relay/`. After Web3Forms succeeds, `Contact.jsx` fire-and-forgets the message there (`text/plain`, `no-cors`, because Apps Script can't answer a CORS preflight), and the script posts it to Discord and sends the visitor an auto-reply from Jackson's Gmail. Web3Forms only offers those on its paid plan. The Discord webhook URL lives in the script's Script Properties and must never appear in client code. `Code.gs` is pasted into the Apps Script editor by hand and redeployed there (see its README); its `REASONS` must match `src/constants/contact.js`.
 
 ## Architecture
 
