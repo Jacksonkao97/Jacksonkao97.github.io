@@ -86,6 +86,15 @@ async function snapshot(browser, origin, path, { title }) {
     document
       .querySelectorAll('script[src*="googletagmanager.com"]')
       .forEach((node) => node.remove());
+    // Vite's preload helper adds modulepreload links with absolute URLs on
+    // this local server. Keep the path only, or visitors' browsers try to
+    // fetch the page's chunks from 127.0.0.1.
+    document.querySelectorAll("link[href]").forEach((link) => {
+      const url = new URL(link.href);
+      if (url.origin === location.origin) {
+        link.setAttribute("href", url.pathname + url.search);
+      }
+    });
     // The theme is applied per visitor by the inline script in <head>
     document.documentElement.classList.remove("dark");
     if (!document.documentElement.classList.length) {
