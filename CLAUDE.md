@@ -48,6 +48,7 @@ The build reads these env vars, which come from repo secrets and variables in CI
 
 - **Prerendering.** `scripts/prerender.js` runs after `vite build`. It serves `dist/` locally, loads each path listed in `src/constants/pageMeta.js` in headless Chrome, and saves the rendered DOM as `dist/<page>.html` and `dist/<page>/index.html`. This works whether GitHub serves `/projects` from `projects.html` or redirects it to `/projects/`. It also writes `dist/sitemap.xml`; there is no hand-written sitemap.
   - During the snapshot, analytics is blocked and its script tags are stripped. Microlink requests are left pending, so project previews are captured in their loading state.
+  - Vite's preload helper adds `modulepreload` links with absolute URLs on the local server; the script rewrites them to paths, or visitors' browsers would try to fetch chunks from 127.0.0.1.
 - **404 fallback.** The `spaFallback` plugin in `vite.config.js` copies the app shell to `dist/404.html`. GitHub Pages serves it for unknown paths, and the app renders `RouteError` with a real 404 status.
 - **No flash on load.** `src/main.jsx` waits until the router has loaded the current page's lazy route before calling `createRoot().render()`. React's first commit therefore replaces the prerendered markup with identical content. Don't render before `router.state.initialized`.
 - **URL clean-up.** An inline script at the top of `index.html` sends old hash links (`/#/resume`) to `/resume` with `location.replace`. It also strips a trailing slash with `replaceState` before the router starts.
@@ -57,6 +58,12 @@ The build reads these env vars, which come from repo secrets and variables in CI
 Paths owned by other GitHub Pages project sites, such as `/endless-runner-phaser/`, are served by those repos. Never create a page with a repo's name.
 
 Every page loads lazily through `src/utils/lazyLoad.js`. That helper expects each page module to export a default component plus a named `loader`, which is why each page carries an `eslint-disable-next-line react-refresh/only-export-components` comment. On a stale-chunk import error after a deploy, it reloads the page once, using a `sessionStorage` flag to avoid looping.
+
+**Security headers.** GitHub Pages can't send custom response headers, so security policy ships as `<meta>` tags, which header scanners don't count.
+
+- The `contentSecurityPolicy` plugin in `vite.config.js` adds a CSP `<meta>` after the charset in production builds only (the dev server needs its own inline scripts). It allows the inline scripts in `index.html` by SHA-256 hashes computed at build time, so editing them needs no manual hash update.
+- Every outside host the site calls must be listed in its `thirdParty` object: Google Analytics, Web3Forms, the Apps Script relay and Microlink. A new third-party service, font CDN or embed is blocked until it is added there.
+- `index.html` sets `<meta name="referrer" content="strict-origin-when-cross-origin">`. `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy` and CSP `frame-ancestors` only work as real headers, so they need a proxy such as Cloudflare in front of a custom domain.
 
 **Routes and errors.** Page routes live under a pathless child route in `src/router.jsx`. That route's `errorElement` (`RouteError`) renders inside the Layout, so the navbar and footer stay visible.
 
