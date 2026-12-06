@@ -43,6 +43,10 @@
     />
 
     <!-- Favicon -->
+    <!-- Google Search needs a crawlable PNG/ICO of 48px or more (not SVG) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -62,6 +66,9 @@
       content="I’m a Software Engineer specializing in building full-stack web applications. I have experience working with a variety of technologies, including React, Node.js, and Python. I’m passionate about creating efficient and scalable solutions to complex problems."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jackson Kao" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url" content="https://jacksonkao97.github.io" />
 
     <!-- Twitter/X card -->
@@ -89,14 +96,24 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Yee Tsung (Jackson) Kao",
-        "alternateName": "Jackson Kao",
-        "jobTitle": "Full Stack Software Engineer",
-        "url": "https://jacksonkao97.github.io/",
-        "sameAs": [
-          "https://github.com/jacksonkao97",
-          "https://www.linkedin.com/in/jackson-kao-654bab1b4"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Jackson Kao",
+            "alternateName": "JK",
+            "url": "https://jacksonkao97.github.io/"
+          },
+          {
+            "@type": "Person",
+            "name": "Yee Tsung (Jackson) Kao",
+            "alternateName": "Jackson Kao",
+            "jobTitle": "Full Stack Software Engineer",
+            "url": "https://jacksonkao97.github.io/",
+            "sameAs": [
+              "https://github.com/jacksonkao97",
+              "https://www.linkedin.com/in/jackson-kao-654bab1b4"
+            ]
+          }
         ]
       }
     </script>
