@@ -22,6 +22,7 @@ export default function ProjectCard({ index, project }) {
       <div className="border-foreground aspect-square w-full border md:w-1/3 md:shrink-0">
         <ProjectImage
           link={project.previewLink ?? project.siteLink}
+          image={project.image}
           name={project.name}
           className="border-muted-foreground/50 scale-95 border duration-200 group-hover:scale-100"
         />

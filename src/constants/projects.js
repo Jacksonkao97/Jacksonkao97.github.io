@@ -1,3 +1,5 @@
+import endlessRunnerImage from "@/assets/projects/endless-runner.webp";
+
 export const projects = [
   {
     name: "Kathy Kao Interior Design",
@@ -35,6 +37,9 @@ export const projects = [
       "A simple endless runner game built with Phaser 4 and TypeScript. The game features a character that runs endlessly while avoiding obstacles and getting highest scores.",
     technologies: ["Phaser 4", "TypeScript"],
     siteLink: "https://jacksonkao97.github.io/endless-runner-phaser/",
+    // Microlink's screenshot catches the game's loading screen at a tiny
+    // size, so the card shows a saved shot of the main menu instead.
+    image: endlessRunnerImage,
     githubLink: "https://github.com/Jacksonkao97/endless-runner-phaser",
   },
 ];

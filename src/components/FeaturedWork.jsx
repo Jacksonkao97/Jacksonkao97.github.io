@@ -76,6 +76,7 @@ export default function FeaturedWork() {
           <div className="flex w-full items-center justify-center border sm:w-[40%]">
             <ProjectImage
               link={projects[0].previewLink ?? projects[0].siteLink}
+              image={projects[0].image}
               name={projects[0].name}
             />
           </div>
