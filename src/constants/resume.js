@@ -70,7 +70,8 @@ export const skills = [
   { category: "Languages", items: "JavaScript, TypeScript, Python" },
   {
     category: "Frameworks",
-    items: "React, Next.js, Express.js, Tailwind CSS, Zustand, Phaser.js",
+    items:
+      "React, Next.js, React Native, Expo, Express.js, Tailwind CSS, Zustand, Phaser.js",
   },
   { category: "UI Libraries", items: "shadcn/ui, Ant Design" },
   {

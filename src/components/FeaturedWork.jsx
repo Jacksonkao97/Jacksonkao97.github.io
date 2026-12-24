@@ -48,7 +48,7 @@ export default function FeaturedWork() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View Site
+                  {projects[0].siteLabel ?? "View Site"}
                   <MoveRight />
                 </a>
               </Button>

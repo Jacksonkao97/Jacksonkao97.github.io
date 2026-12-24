@@ -1,4 +1,5 @@
 import css3Icon from "@/assets/icons/css3.svg";
+import expoIcon from "@/assets/icons/expo.svg";
 import expressIcon from "@/assets/icons/express.svg";
 import figmaIcon from "@/assets/icons/figma.svg";
 import firebaseIcon from "@/assets/icons/firebase.svg";
@@ -88,6 +89,8 @@ export const frameworkTech = [
     url: "https://nextjs.org",
     icon: nextIcon,
   },
+  { name: "React Native", url: "https://reactnative.dev" },
+  { name: "Expo", url: "https://expo.dev", icon: expoIcon },
   { name: "Phaser", url: "https://phaser.io" },
   {
     name: "shadcn/ui",

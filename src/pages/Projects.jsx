@@ -23,7 +23,8 @@ export default function Projects() {
       </h1>
       <p className="text-muted-foreground mb-12 max-w-3xl text-xs md:text-base">
         Here are some of the projects I've worked on. Each project showcases my
-        skills and experience in web development, design, and problem-solving.
+        skills and experience in web and mobile development, design, and
+        problem-solving.
       </p>
 
       {projects.length === 0 ? (
