@@ -1,6 +1,19 @@
 import endlessRunnerImage from "@/assets/projects/endless-runner.webp";
+import foodSpotJournalImage from "@/assets/projects/food-spot-journal.webp";
 
 export const projects = [
+  {
+    name: "Food Spot Journal",
+    description:
+      "An Android food journal. Snap a photo of a meal and it tags where you are, then every spot you've tried shows up on a map with your photos, ratings and visits. Everything is stored on the phone, so your journal works offline.",
+    technologies: ["React Native", "Expo", "TypeScript", "SQLite"],
+    // A phone app has no site to visit: the button opens the latest APK.
+    siteLink:
+      "https://github.com/Jacksonkao97/food-spot-journal/releases/latest",
+    siteLabel: "Get the App",
+    image: foodSpotJournalImage,
+    githubLink: "https://github.com/Jacksonkao97/food-spot-journal",
+  },
   {
     name: "Kathy Kao Interior Design",
     description:

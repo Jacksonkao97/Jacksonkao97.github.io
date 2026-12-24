@@ -62,7 +62,7 @@ export default function ProjectCard({ index, project }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View Site
+                {project.siteLabel ?? "View Site"}
                 <MoveRight />
               </a>
             </Button>
